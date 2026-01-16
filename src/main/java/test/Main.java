@@ -1,15 +1,38 @@
 package test;
 
-import modello.Genere;
+import modello.Collezione;
 import modello.GiocoDaTavolo;
-import modello.Videogioco;
+
+import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        Videogioco myVideo = new Videogioco("V1", "Prova titolo", 2017, 19.99, "Pc", 100, Genere.AZIONE);
-        GiocoDaTavolo myTavolo = new GiocoDaTavolo("B3", "Gioco da tavolo", 2, 30, 15.99, 2016);
-        System.out.println("test per vedere se funziona");
-        System.out.println(myVideo.toString());
-        System.out.println(myTavolo.toString());
+        Collezione archivio = new Collezione();
+        Scanner sc = new Scanner(System.in);
+        try {
+            System.out.println("INSERIMENTO GIOCO DA TAVOLO");
+            System.out.print("ID: ");
+            String id = sc.nextLine();
+            System.out.print("Titolo: ");
+            String tit = sc.nextLine();
+            System.out.print("Giocatori: ");
+            int gio = sc.nextInt();
+            System.out.print("Durata: ");
+            int dur = sc.nextInt();
+            System.out.print("Prezzo: ");
+            double pr = sc.nextDouble();
+
+            GiocoDaTavolo g = new GiocoDaTavolo(id, tit, gio, dur, pr, 2024);
+            archivio.aggiungiGioco(g);
+            System.out.println("CERCA GIOCO");
+            sc.nextLine();
+            System.out.print("Insersci ID da cercare: ");
+            archivio.cercaPerCodice(sc.nextLine());
+            System.out.println("STATISTICHE FINALI");
+            archivio.mostraStatistiche();
+        } catch (Exception e) {
+            System.out.println("Errore: " + e.getMessage());
+        }
+        sc.close();
     }
 }

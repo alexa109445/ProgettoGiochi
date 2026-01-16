@@ -26,7 +26,13 @@ public abstract class Gioco {
         return prezzo;
     }
 
+    public String getTitolo() {
+        return titolo;
+    }
+
     public String toString() {
         return "Gioco: " + titolo + "Prezzo:" + prezzo;
     }
+
+
 }
